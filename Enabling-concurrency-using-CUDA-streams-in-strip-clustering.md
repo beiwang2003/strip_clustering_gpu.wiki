@@ -13,4 +13,4 @@ CPU/GPU concurrency refers the synchronization between CPU and GPU with respect 
 4. cudaMemcpy within the same device
 5. cudaMemcpy from H2D for data 64kB or less 
 
-Memcpy/kernel and kernel concurrency refers that memory copy and kernel processing on GPU can be running concurrently. This is enabled by GPU streams. 
+Memcpy/kernel concurrency refers that memory copy and kernel processing on GPU can be running concurrently. This is enabled by GPU streams. 
