@@ -31,8 +31,8 @@ Here we list operations that blocks concurrency. We should watch out for those o
 6. Memory allocation on device or host 
 7. Destroying objects such as CUDA streams and CUDA events
 
+CUDA events work by submitting a command to the GPU that when the preceding commands have been completed, causes the GPU to write a 32-bit memory location with a known value. Then we use cudaEventQuery() or cudaEventSynchronize() to examine that 32-bit value. The stream parameter to cudaEventRecord() is for interstream synchronization, not for timing. When using CUDA event for timing, it is best to record them in the NULL stream. 
 
 Ref: 
 1. The CUDA Handbook: A Comprehensive Guide to GPU Programming, https://learning.oreilly.com/library/view/the-cuda-handbook/9780133261516/ch06.html
 2. https://devblogs.nvidia.com/gpu-pro-tip-cuda-7-streams-simplify-concurrency/
-
