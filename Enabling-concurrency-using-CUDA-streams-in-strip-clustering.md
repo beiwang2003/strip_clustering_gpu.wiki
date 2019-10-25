@@ -20,9 +20,19 @@ Unless otherwise specified all calls are placed into default stream, often refer
 1. create non-default streams with non-blocking flag, e.g, cudaStreamCreateWithFlags(&stream, cudaStreamNonBlocking)
 2. for CUDA 7.0 and beyond, use "--default-stream per-thread" compiler flag
 
+Memcpy/Kernel concurrency is enabled by asynchronous memory copy, stream and pinned host memory. Asynchronous memory copy returns before the GPU performed the memcpy. Because the GPU operations autonomously and can read and write the host memory without any operating system involved, only pinned memory is eligible for asynchronous memcpy. Thus it is important that we use cudaHostMalloc for allocating the pinned host memory. 
+
+Here we list operations that blocks concurrency. We should watch out for those operations in ensuring concurrency.
+1. cudaDeviceSynchronize()
+2. cudaStreamSynchronize()
+3. cudaEventSynchronize()
+4. cudaMemcpy
+5. CUDA_LAUNCH_BLOCKING env variables set
+6. Memory allocation on device or host 
+7. Destroying objects such as CUDA streams and CUDA events
+
 
 Ref: 
 1. The CUDA Handbook: A Comprehensive Guide to GPU Programming, https://learning.oreilly.com/library/view/the-cuda-handbook/9780133261516/ch06.html
 2. https://devblogs.nvidia.com/gpu-pro-tip-cuda-7-streams-simplify-concurrency/
-
 
