@@ -22,8 +22,7 @@ Unless otherwise specified all calls are placed into default stream, often refer
 
 
 Ref: 
-1. The CUDA Handbook: A Comprehensive Guide to GPU Programming
+1. The CUDA Handbook: A Comprehensive Guide to GPU Programming, https://learning.oreilly.com/library/view/the-cuda-handbook/9780133261516/ch06.html
 2. https://devblogs.nvidia.com/gpu-pro-tip-cuda-7-streams-simplify-concurrency/
-
 
 
