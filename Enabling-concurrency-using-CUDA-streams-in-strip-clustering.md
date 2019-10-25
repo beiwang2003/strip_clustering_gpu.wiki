@@ -1,7 +1,7 @@
 There are four types of concurrency in GPU:
 1. CPU/GPU concurrency
-2. Memcpy/kernel processing concurrency 
-3. Kernel processing concurrency 
+2. Kernel processing concurrency
+3. Memcpy/kernel processing concurrency 
 4. Multi-GPU concurrency. 
 
 In implementing strip clustering on GPU, we have enabled first three types of concurrency. Here we will describe each of them and how they are used in strip clustering. 
@@ -12,5 +12,18 @@ CPU/GPU concurrency refers the synchronization between CPU and GPU with respect 
 3. cudaMemsetAsync
 4. cudaMemcpy within the same device
 5. cudaMemcpy from H2D for data 64kB or less 
+It is important that all CUDA calls which we expect to run concurrently should be the ones as listed above.
 
-Memcpy/kernel concurrency refers that memory copy and kernel processing on GPU can be running concurrently. This is enabled by GPU streams. 
+kernel concurrency refers that multiple kernels on GPU can be running concurrently. This is enabled by GPU streams. A stream is a queue of device work. The host places work in the queue and continues on immediately. The device schedules work from streams when resources are free. Within a given stream, operations are performed in sequence, while the operations in different streams can be performed in parallel. 
+
+Unless otherwise specified all calls are placed into default stream, often referred as "stream 0". The default stream synchronous with all streams where the operation will not be initiated until all the preceding operations on GPUs have been completed. There are two approaches we can use to avoid synchronization between the default and non-default streams:
+1. create non-default streams with non-blocking flag, e.g, cudaStreamCreateWithFlags(&stream, cudaStreamNonBlocking)
+2. for CUDA 7.0 and beyond, use "--default-stream per-thread" compiler flag
+
+
+Ref: 
+1. The CUDA Handbook: A Comprehensive Guide to GPU Programming
+2. https://devblogs.nvidia.com/gpu-pro-tip-cuda-7-streams-simplify-concurrency/
+
+
+
