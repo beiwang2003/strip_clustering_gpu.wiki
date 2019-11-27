@@ -1,1 +1,1 @@
-a
+We use nested parallelism in multi-event clustering to exploit the hardware computing capability in multicore architectures. The most intuitive method of implementing nested parallelism within an OpenMP code is to simply nest two (or more) OpenMP parallel regions. In the multi-event clustering case, the outer parallel region is set to spawn across events and the inner parallel region is set across strips within a single event. Care must be taken to ensure that the right number of threads with proper thread affinity are given to each level of parallel regions. 
