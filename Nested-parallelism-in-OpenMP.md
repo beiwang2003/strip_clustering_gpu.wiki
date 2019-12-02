@@ -16,5 +16,5 @@ Setting OMP_DISPLAY_ENV=TRUE and KMP_AFFINITY=verbose (intel only) is helpful fo
 
 Ref: 
 1. https://software.intel.com/en-us/forums/intel-fortran-compiler/topic/721790
-Cosmic Microwave background analysis: nested parallelism in practice, High Performance Parallelism Pearls, Volume 2, p.178
+2. Cosmic Microwave background analysis: nested parallelism in practice, High Performance Parallelism Pearls, Volume 2, p.178
 
