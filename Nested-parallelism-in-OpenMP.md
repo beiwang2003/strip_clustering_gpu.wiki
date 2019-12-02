@@ -4,7 +4,7 @@ By default, OpenMP turns off nested parallelism. In this case, only a single thr
 
 ![Nested OpenMP Performance Comparison ](images/NestedOpenMP.png)
 
-Overall, we find that setting environment variables as below leads to the best performance:
+Overall, we find that setting environment variables as below leads to the best performance:<br/>
 export OMP_NESTED(TRUE)<br/>
 export OMP_NUM_THREADS=a,b<br/>
 export OMP_PLACES=cores<br/>
