@@ -5,15 +5,15 @@ By default, OpenMP turns off nested parallelism. In this case, only a single thr
 ![Nested OpenMP Performance Comparison ](images/NestedOpenMP.png)
 
 Overall, we find that setting environment variables as below leads to the best performance:
-export OMP_NESTED(TRUE)
-export OMP_NUM_THREADS=a,b
-export OMP_PLACES=cores
-export OMP_PROC_BIND=spread, close
-export KMP_HOT_TEAM_MODE=1 (intel only)
-export KMP_HOT_TEAM_MAX_LEVEL=2 (intel only).
+export OMP_NESTED(TRUE). 
+export OMP_NUM_THREADS=a,b. 
+export OMP_PLACES=cores. 
+export OMP_PROC_BIND=spread, close. 
+export KMP_HOT_TEAM_MODE=1 (intel only). 
+export KMP_HOT_TEAM_MAX_LEVEL=2 (intel only). 
 
-Setting OMP_DISPLAY_ENV=TRUE and KMP_AFFINITY=verbose (intel only) is helpful for us to check the placement.
+Setting OMP_DISPLAY_ENV=TRUE and KMP_AFFINITY=verbose (intel only) is helpful for us to check the placement.  
  
-https://software.intel.com/en-us/forums/intel-fortran-compiler/topic/721790
+https://software.intel.com/en-us/forums/intel-fortran-compiler/topic/721790. 
 Cosmic Microwave background analysis: nested parallelism in practice, High Performance Parallelism Pearls, Volume 2, p.178
 
