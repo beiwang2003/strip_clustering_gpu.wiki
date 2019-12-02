@@ -12,5 +12,6 @@ export KMP_HOT_TEAM_MAX_LEVEL=2 (intel only).
 
 Setting OMP_DISPLAY_ENV=TRUE and KMP_AFFINITY=verbose (intel only) is helpful for us to check the placement.
  
-Ref:
 https://software.intel.com/en-us/forums/intel-fortran-compiler/topic/721790
+Cosmic Microwave background analysis: nested parallelism in practice, High Performance Parallelism Pearls, Volume 2, p.178
+
