@@ -1,1 +1,1 @@
-a
+The first touch placement policy allocates the data page in the memory closest to the thread accessing this page for the first time. This policy is the default on Linux and other operation systems. 
