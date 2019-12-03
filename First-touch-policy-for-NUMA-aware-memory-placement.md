@@ -2,6 +2,7 @@ Non-uniform memory access (NUMA) is a kind of memory architecture that allows a 
 * Intel MPI's _cpuinfo_ tool (E.g., module load intelmpi, cpuinfo)
 * hwlocs's _hwloc-ls_ tool
 * _numactl -H_<br/>
+
 For memory bounded multithreading application, it is particularly important that memory is placed locally to the processor that accesses the data for optimal performance. 
 
 There are multiple ways to control memory placement explicitly including first touch policy and numactl tool. Here 
