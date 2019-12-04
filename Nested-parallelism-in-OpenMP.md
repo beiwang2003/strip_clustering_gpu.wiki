@@ -12,7 +12,7 @@ export OMP_PROC_BIND=spread, close<br/>
 export KMP_HOT_TEAM_MODE=1 (intel only)<br/>
 export KMP_HOT_TEAM_MAX_LEVEL=2 (intel only)<br/>
 
-Setting OMP_DISPLAY_ENV=TRUE and KMP_AFFINITY=verbose (intel only) is helpful for us to check the placement.<br/> 
+Setting OMP_DISPLAY_ENV=TRUE and KMP_AFFINITY=verbose (intel only) is helpful for us to check the thread placement.<br/> 
 
 Ref: 
 1. https://software.intel.com/en-us/forums/intel-fortran-compiler/topic/721790
