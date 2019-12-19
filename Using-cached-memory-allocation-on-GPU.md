@@ -1,1 +1,1 @@
-test
+We rely on the cached GPU memory allocator developed as part of the patatrack project [CMSSW](https://github.com/beiwang2003/cmssw) for GPU memory allocation. This has significantly reduce the memory allocation and deallocation overhead in processing multiple events 
